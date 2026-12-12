@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الرفيق ورحلة سراج — حمّل التطبيقات</title>
+<meta name="description" content="حمّل تطبيق الرفيق (أذكار، مصحف، مواقيت صلاة، حفظ وتجويد) وتطبيق رحلة سراج للأطفال، بآخر تحديث وبرابط مباشر.">
+<meta name="theme-color" content="#0A231E">
+<meta property="og:title" content="الرفيق ورحلة سراج">
+<meta property="og:description" content="تطبيقان إسلاميان: الرفيق للكبار، ورحلة سراج للأطفال. تحميل مباشر بآخر نسخة.">
+<meta property="og:image" content="https://starrnightt2030-oss.github.io/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/rafiq-180.png">
+<link rel="apple-touch-icon" href="img/rafiq-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0A231E; --night2:#113A31; --gold:#D8B15A; --gold2:#F2DFA6;
+  --sky:#BFEAFF; --sky2:#8EDBFF; --flame:#F7801C; --ink:#0D2B3E; --paper:#FFFFFF;
+  --kufi:"Reem Kufi",serif; --body:"Alexandria",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.75;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.top{position:absolute;inset-inline:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--kufi);font-size:20px;color:var(--gold2);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;gap:6px}
+.top nav a{font-size:14px;text-decoration:none;padding:7px 14px;border-radius:99px;color:var(--ink);background:rgba(255,255,255,.75)}
+.top nav a:hover{background:#fff}
+
+/* ---------- hero: night & day ---------- */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(100svh,880px);position:relative}
+.half{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 28px 70px;overflow:hidden}
+.night{background:radial-gradient(120% 80% at 70% 10%,#174a3e 0%,var(--night) 60%);color:var(--gold2)}
+.day{background:linear-gradient(180deg,#E9F8FF 0%,var(--sky) 55%,var(--sky2) 100%);color:var(--ink)}
+/* stars */
+.night::before{content:"";position:absolute;inset:0;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 30% 40%,#fff7 50%,transparent),
+  radial-gradient(1.5px 1.5px at 78% 12%,#fff9 50%,transparent),radial-gradient(1px 1px at 88% 52%,#fff6 50%,transparent),
+  radial-gradient(1.2px 1.2px at 55% 26%,#fff8 50%,transparent),radial-gradient(1px 1px at 20% 72%,#fff5 50%,transparent),
+  radial-gradient(1.4px 1.4px at 66% 80%,#fff6 50%,transparent),radial-gradient(1px 1px at 42% 88%,#fff5 50%,transparent);pointer-events:none}
+.moon{position:absolute;top:13%;inset-inline-start:14%;width:70px;height:70px;border-radius:50%;box-shadow:-14px 10px 0 0 var(--gold);transform:rotate(-20deg);opacity:.9}
+/* sun glow that rises once */
+.sun{position:absolute;width:520px;height:520px;border-radius:50%;left:50%;bottom:-300px;translate:-50% 0;
+  background:radial-gradient(circle,#FFE7A3 0%,#FFD36B55 35%,transparent 68%);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .2s both;pointer-events:none}
+@keyframes rise{from{transform:translateY(160px);opacity:0}to{transform:none;opacity:1}}
+/* dawn seam */
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;translate:-1px 0;background:linear-gradient(180deg,transparent,#FFD36B 30%,#FFB45E 70%,transparent);opacity:.8}
+
+.appicon{width:132px;height:132px;border-radius:30px;position:relative;z-index:1}
+.night .appicon{box-shadow:0 0 0 1px #d8b15a55,0 18px 50px #000a}
+.day .appicon{box-shadow:0 18px 40px #0d2b3e33}
+.half h2{font-family:var(--kufi);font-weight:700;font-size:clamp(46px,6.4vw,84px);line-height:1.1;margin:26px 0 6px;position:relative}
+.night h2{color:var(--gold)}
+.day h2{color:#E35D0A}
+.tag{max-width:30ch;margin:0 0 30px;font-size:18px;position:relative}
+.night .tag{color:#E9E2CC}
+
+.dl{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:19px;padding:16px 30px;position:relative;transition:transform .15s,box-shadow .15s}
+.dl svg{width:24px;height:24px;flex:none}
+.dl:active{transform:scale(.97)}
+.night .dl{background:var(--gold);color:var(--night);border-radius:14px;box-shadow:0 10px 30px #d8b15a40}
+.night .dl:hover{background:#E6C273}
+.day .dl{background:var(--flame);color:#fff;border-radius:999px;box-shadow:0 8px 0 #C45F06}
+.day .dl:hover{background:#FF8E2E}
+.day .dl:active{box-shadow:0 3px 0 #C45F06;transform:translateY(5px)}
+.meta{margin-top:16px;font-size:14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;position:relative}
+.night .meta{color:#BFD3C8}
+.day .meta{color:#2E5368}
+.meta b{font-weight:500}
+.alt{margin-top:14px;font-size:14.5px;position:relative}
+.alt a{text-underline-offset:4px}
+.night .alt{color:#E9E2CC}
+
+/* ---------- app sections ---------- */
+section.app{padding:96px 0}
+section.app.r{background:var(--night);color:#E9E2CC}
+section.app.s{background:#F2FBFF}
+.head{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.head img{width:64px;height:64px;border-radius:16px}
+.head h3{font-family:var(--kufi);font-size:clamp(34px,4vw,48px);margin:0;line-height:1.2}
+.r .head h3{color:var(--gold)}
+.s .head h3{color:#E35D0A}
+.lede{max-width:58ch;font-size:18.5px;margin:0 0 44px}
+
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.feats li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.feats .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.r .feats .ic{background:#163F35;border:1px solid #d8b15a44}
+.s .feats .ic{background:#fff;box-shadow:0 4px 0 #cdeaf7}
+.feats strong{display:block;font-size:17.5px;line-height:1.5}
+.r .feats strong{color:var(--gold2)}
+.feats span{font-size:15px;opacity:.85}
+
+/* phone strip */
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin-inline:-4px;scrollbar-width:thin}
+.phones figure{margin:0;flex:0 0 200px;scroll-snap-align:start}
+.phones img{width:200px;aspect-ratio:9/16;object-fit:cover;border-radius:24px}
+.r .phones img{border:6px solid #1d4a3f;box-shadow:0 20px 40px #0008}
+.s .phones img{border:6px solid #fff;box-shadow:0 14px 30px #0d2b3e22}
+.phones figcaption{font-size:13.5px;text-align:center;margin-top:10px;opacity:.85}
+
+/* what's new */
+.news{margin-top:40px;padding:22px 26px;border-radius:18px}
+.r .news{background:#0F3129;border:1px solid #d8b15a33}
+.s .news{background:#fff;border:2px dashed #9ad9f3}
+.news h4{margin:0 0 8px;font-size:16px;font-weight:700}
+.r .news h4{color:var(--gold)}
+.s .news h4{color:#E35D0A}
+.news ul{margin:0;padding-inline-start:20px;font-size:15.5px}
+.news li+li{margin-top:4px}
+.news li{unicode-bidi:plaintext}
+
+/* more downloads for siraj */
+.more{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.more a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15.5px;padding:12px 18px;border-radius:14px}
+.r .more a{border:1px solid #d8b15a77;color:var(--gold2)}
+.r .more a:hover{background:#163F35}
+.s .more a{background:#fff;border:2px solid #CDEAF7;color:var(--ink)}
+.s .more a:hover{border-color:var(--sky2)}
+.more svg{width:20px;height:20px}
+.cta{margin-top:30px}
+.cta .dl{font-size:17px;padding:14px 26px}
+.r .cta .dl{background:var(--gold);color:var(--night);border-radius:14px}
+.s .cta .dl{background:var(--flame);color:#fff;border-radius:999px;box-shadow:0 6px 0 #C45F06}
+
+/* ---------- install guide ---------- */
+.guide{padding:90px 0;background:#fff}
+.guide h3{font-family:var(--kufi);font-size:clamp(30px,3.4vw,40px);margin:0 0 8px}
+.guide>.wrap>p{margin:0 0 36px;max-width:60ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:58px;position:relative}
+.steps li::before{content:counter(s,arabic-indic);position:absolute;top:0;inset-inline-start:0;font-family:var(--kufi);font-size:44px;line-height:1;color:var(--flame)}
+.steps strong{display:block;font-size:18px;margin-bottom:4px}
+.steps span{font-size:15.5px;color:#3c5a6b}
+.note{margin-top:34px;font-size:15px;color:#3c5a6b;border-inline-start:4px solid var(--gold);padding:6px 16px}
+
+footer{background:var(--night);color:#BFD3C8;padding:44px 0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold2);text-underline-offset:4px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero::after{display:none}
+  .half{padding:100px 22px 64px}
+  .day{padding-top:64px}
+  .top nav{display:none}
+  .moon{top:64px;inset-inline-start:auto;inset-inline-end:10%;width:40px;height:40px;box-shadow:-8px 6px 0 0 var(--gold)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:40px}
+  .steps{grid-template-columns:1fr;gap:22px}
+  section.app{padding:72px 0}
+  .phones figure{flex-basis:168px}
+  .phones img{width:168px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><img src="img/rafiq-180.png" alt="">الرفيق وسراج</a>
+  <nav aria-label="التطبيقات">
+    <a href="#rafiq">الرفيق</a>
+    <a href="#siraj">رحلة سراج</a>
+    <a href="#install">طريقة التثبيت</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="half night">
+    <span class="moon" aria-hidden="true"></span>
+    <img class="appicon" src="img/rafiq.webp" alt="أيقونة تطبيق الرفيق" width="132" height="132">
+    <h2>الرفيق</h2>
+    <p class="tag">أذكارك وصلاتك ووردك من القرآن، في تطبيق واحد يرافقك طول اليوم.</p>
+    <a class="dl" data-app="rafiq" href="https://github.com/starrnightt2030-oss/alrafiq/releases/latest/download/alrafiq.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      تحميل للأندرويد
+    </a>
+    <div class="meta"><span>الإصدار <b data-v="rafiq">1.40.0</b></span><span data-size="rafiq">١٤٩ ميجا</span><span>أندرويد ٦ أو أحدث</span></div>
+    <p class="alt">أو <a href="https://starrnightt2030-oss.github.io/alrafiq/">افتحه من المتصفح</a> بدون تحميل</p>
+  </div>
+
+  <div class="half day">
+    <span class="sun" aria-hidden="true"></span>
+    <img class="appicon" src="img/siraj.webp" alt="أيقونة تطبيق رحلة سراج" width="132" height="132">
+    <h2>رحلة سراج</h2>
+    <p class="tag">طفلك يتعلم القرآن والصلاة والحروف مع سراج، بالحكايات والألعاب.</p>
+    <a class="dl" data-app="siraj" href="https://github.com/starrnightt2030-oss/rihlat-siraj/releases/latest/download/rihlat-siraj.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      تحميل للأندرويد
+    </a>
+    <div class="meta"><span>الإصدار <b data-v="siraj">0.26.0</b></span><span data-size="siraj">١٧٣ ميجا</span><span>أندرويد ٦ أو أحدث</span></div>
+    <p class="alt">وفيه نسخة <a href="#siraj-more">لويندوز والشاشات التفاعلية</a></p>
+  </div>
+</div>
+
+<section class="app r" id="rafiq" aria-labelledby="rafiq-h">
+  <div class="wrap">
+    <div class="head"><img src="img/rafiq.webp" alt=""><h3 id="rafiq-h">الرفيق</h3></div>
+    <p class="lede">تطبيق للمسلم في يومه: يذكّرك بالصلاة في وقتها، ويقرأ معك الأذكار، ويسمّعلك حفظك ويصحّح لك كلمة بكلمة.</p>
+    <div class="cols">
+      <ul class="feats">
+        <li><span class="ic" aria-hidden="true">🕌</span><div><strong>مواقيت الصلاة والأذان</strong><span>حسب مدينتك، مع تنبيه بالأذان حتى والتطبيق مقفول.</span></div></li>
+        <li><span class="ic" aria-hidden="true">📿</span><div><strong>الأذكار والورد اليومي</strong><span>أذكار الصباح والمساء وبعد الصلاة، وعدّاد لوردك.</span></div></li>
+        <li><span class="ic" aria-hidden="true">📖</span><div><strong>المصحف والتفسير</strong><span>بالرسم العثماني، مع تفسير ميسّر وتلاوة بصوت القرّاء.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🎙️</span><div><strong>الحفظ الذكي بالتسميع</strong><span>اقرأ بصوتك، والتطبيق يعيد الآية لو أخطأت ولا ينتقل إلا لما تقرأها صح.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🎧</span><div><strong>منهج التجويد</strong><span>٢٦ درسًا مشروحة بالصوت، بأمثلة بصوت الشيخ الحصري وتمارين تسميع.</span></div></li>
+        <li><span class="ic" aria-hidden="true">📻</span><div><strong>إذاعات القرآن الكريم</strong><span>إذاعة القاهرة والسعودية وغيرهما، وروابطها تتحدّث تلقائيًّا.</span></div></li>
+      </ul>
+      <div>
+        <div class="phones" tabindex="0" aria-label="صور من تطبيق الرفيق">
+          <figure><img loading="lazy" src="img/r-home.webp" alt="الشاشة الرئيسية في الرفيق" width="200" height="356"><figcaption>الرئيسية</figcaption></figure>
+          <figure><img loading="lazy" src="img/r-prayer.webp" alt="مواقيت الصلاة" width="200" height="356"><figcaption>مواقيت الصلاة</figcaption></figure>
+          <figure><img loading="lazy" src="img/r-quran.webp" alt="المصحف" width="200" height="356"><figcaption>المصحف</figcaption></figure>
+          <figure><img loading="lazy" src="img/r-tajweed.webp" alt="درس تجويد" width="200" height="356"><figcaption>التجويد</figcaption></figure>
+          <figure><img loading="lazy" src="img/r-azkar.webp" alt="الأذكار" width="200" height="356"><figcaption>الأذكار</figcaption></figure>
+          <figure><img loading="lazy" src="img/r-radio.webp" alt="إذاعات القرآن" width="200" height="356"><figcaption>الإذاعة</figcaption></figure>
+        </div>
+        <div class="news" data-news="rafiq" hidden><h4>الجديد في الإصدار <span data-v="rafiq">1.40.0</span></h4><ul></ul></div>
+      </div>
+    </div>
+    <div class="cta"><a class="dl" href="https://github.com/starrnightt2030-oss/alrafiq/releases/latest/download/alrafiq.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      تحميل الرفيق</a></div>
+  </div>
+</section>
+
+<section class="app s" id="siraj" aria-labelledby="siraj-h">
+  <div class="wrap">
+    <div class="head"><img src="img/siraj.webp" alt=""><h3 id="siraj-h">رحلة سراج</h3></div>
+    <p class="lede">سراج صديق طفلك في رحلة يتعلم فيها دينه خطوة بخطوة: يسمع الحكاية، ويقرأ الحرف، ويحفظ السورة، ويكسب نجومه.</p>
+    <div class="cols">
+      <ul class="feats">
+        <li><span class="ic" aria-hidden="true">📚</span><div><strong>حكايات بصوت سراج</strong><span>قصص الأنبياء والأخلاق، مسموعة ومصوّرة.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🔤</span><div><strong>القاعدة النورانية</strong><span>الحروف والحركات خطوة بخطوة، والطفل يقرأ بنفسه.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🤲</span><div><strong>صلاتي ووضوئي</strong><span>خطوات الوضوء والصلاة بالصور.</span></div></li>
+        <li><span class="ic" aria-hidden="true">⭐</span><div><strong>حفظ قصار السور</strong><span>يسمع الآية ويرددها، ويتابع تقدمه في رحلته.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🎮</span><div><strong>ألعاب تعليمية</strong><span>مسابقات ولعبة الذاكرة وتحدي اثنين على نفس الموبايل.</span></div></li>
+        <li><span class="ic" aria-hidden="true">👨‍👩‍👧</span><div><strong>للبيت وللفصل</strong><span>تقرير لولي الأمر، ونسخة للشاشات التفاعلية في الفصل.</span></div></li>
+      </ul>
+      <div>
+        <div class="phones" tabindex="0" aria-label="صور من تطبيق رحلة سراج">
+          <figure><img loading="lazy" src="img/s-home.webp" alt="الشاشة الرئيسية في رحلة سراج" width="200" height="356"><figcaption>الرئيسية</figcaption></figure>
+          <figure><img loading="lazy" src="img/s-stories.webp" alt="الحكايات" width="200" height="356"><figcaption>الحكايات</figcaption></figure>
+          <figure><img loading="lazy" src="img/s-qaida.webp" alt="القاعدة النورانية" width="200" height="356"><figcaption>القاعدة النورانية</figcaption></figure>
+          <figure><img loading="lazy" src="img/s-hifz.webp" alt="الحفظ" width="200" height="356"><figcaption>حفظي</figcaption></figure>
+          <figure><img loading="lazy" src="img/s-games.webp" alt="الألعاب" width="200" height="356"><figcaption>الألعاب</figcaption></figure>
+          <figure><img loading="lazy" src="img/s-album.webp" alt="الألبوم" width="200" height="356"><figcaption>كنوزي</figcaption></figure>
+        </div>
+        <div class="news" data-news="siraj" hidden><h4>الجديد في الإصدار <span data-v="siraj">0.26.0</span></h4><ul></ul></div>
+      </div>
+    </div>
+    <div class="cta"><a class="dl" href="https://github.com/starrnightt2030-oss/rihlat-siraj/releases/latest/download/rihlat-siraj.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      تحميل رحلة سراج</a></div>
+    <div class="more" id="siraj-more">
+      
+      <a href="https://github.com/starrnightt2030-oss/rihlat-siraj/releases/download/windows/RihlatSiraj.exe">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+        ويندوز (للشاشات التفاعلية)</a>
+      <a href="https://starrnightt2030-oss.github.io/rihlat-siraj/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+        افتحه من المتصفح</a>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <h3 id="install-h">طريقة التثبيت على الأندرويد</h3>
+    <p>التطبيقات تُحمَّل من هنا مباشرة، فالموبايل هيطلب منك إذن مرة واحدة بس.</p>
+    <ol class="steps">
+      <li><strong>حمّل الملف</strong><span>اضغط زرار التحميل، واستنى لحد ما الملف يخلص (حوالي ١٦٠ ميجا، ويُفضّل على واي فاي).</span></li>
+      <li><strong>اسمح بالتثبيت</strong><span>افتح الملف من الإشعارات أو من «التنزيلات». لو ظهرت رسالة، اختار «الإعدادات» وفعّل «السماح من هذا المصدر».</span></li>
+      <li><strong>ثبّت وافتح</strong><span>اضغط «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق نفسه، مش محتاج ترجع للموقع.</span></li>
+    </ol>
+    <p class="note">لو ظهرت رسالة من Play Protect، اختار «تثبيت على أي حال». التطبيقان بدون إعلانات ولا يجمعان بيانات للبيع.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>الرفيق ورحلة سراج، تطبيقات مجانية بدون إعلانات.</div>
+    <div class="links">
+      <a href="https://starrnightt2030-oss.github.io/alrafiq/privacy.html">خصوصية الرفيق</a>
+      <a href="https://starrnightt2030-oss.github.io/rihlat-siraj/privacy.html">خصوصية رحلة سراج</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var base='https://starrnightt2030-oss.github.io/';
+  var apps={rafiq:{repo:'alrafiq',asset:'alrafiq.apk'},siraj:{repo:'rihlat-siraj',asset:'rihlat-siraj.apk'}};
+  var ar=function(n){return Number(n).toLocaleString('ar-EG')};
+  function set(sel,txt){document.querySelectorAll(sel).forEach(function(e){e.textContent=txt})}
+  Object.keys(apps).forEach(function(k){
+    var a=apps[k];
+    fetch(base+a.repo+'/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+      if(v.version) set('[data-v="'+k+'"]',v.version);
+      var box=document.querySelector('[data-news="'+k+'"]');
+      if(box&&v.notes&&v.notes.length){
+        var ul=box.querySelector('ul');
+        v.notes.slice(0,4).forEach(function(n){var li=document.createElement('li');li.textContent=n;ul.appendChild(li)});
+        box.hidden=false;
+      }
+    }).catch(function(){});
+    fetch('https://api.github.com/repos/starrnightt2030-oss/'+a.repo+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
+      if(!rel) return;
+      var as=(rel.assets||[]).filter(function(x){return x.name===a.asset})[0];
+      if(as) set('[data-size="'+k+'"]',ar(Math.round(as.size/1048576))+' ميجا');
+    }).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>

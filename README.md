@@ -1,1 +1,6 @@
-# starrnightt2030-oss.github.io
+# الرفيق ورحلة سراج
+
+موقع تحميل التطبيقين: https://starrnightt2030-oss.github.io
+
+- أزرار التحميل بتشاور على `releases/latest/download/...` في كل ريبو، فبتجيب آخر نسخة لوحدها.
+- رقم النسخة و«الجديد في الإصدار» بيتقروا من `version.json` في موقع كل تطبيق، والحجم من GitHub API.
