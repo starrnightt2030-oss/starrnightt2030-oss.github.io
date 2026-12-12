@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/rafiq-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0A231E; --night2:#113A31; --gold:#D8B15A; --gold2:#F2DFA6;
@@ -161,6 +161,11 @@ section.app.s{background:#F2FBFF}
 .contact .fb:hover{background:#3A8BF5}
 .contact .ph{border:1px solid #d8b15a77;color:var(--gold2);direction:ltr}
 @media (max-width:860px){.dev .wrap{grid-template-columns:1fr}.dev{padding:64px 0}}
+.devname{white-space:nowrap;font-size:clamp(22px,6.2vw,40px)!important;font-family:"JetBrains Mono",ui-monospace,monospace!important;font-weight:700;letter-spacing:-.01em;text-align:right}
+.devname .br{color:var(--flame);margin-inline-end:6px}
+.credit{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;color:#BFD3C8;margin:2px 0 12px!important;text-align:right;overflow-wrap:anywhere}
+.credit .kw{color:#7FC8F8}.credit .str{color:var(--gold2);white-space:nowrap}
+.copy{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;direction:ltr;color:#9FB8AC}
 footer{background:var(--night);color:#BFD3C8;padding:44px 0;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
 footer a{color:var(--gold2);text-underline-offset:4px}
@@ -311,7 +316,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
   <div class="wrap">
     <div class="mark" aria-hidden="true"><img src="img/rafiq.webp" alt=""><img src="img/siraj.webp" alt=""></div>
     <div>
-      <h3 id="dev-h">المطوّر: Eldawly Soft</h3>
+      <h3 id="dev-h" class="devname" dir="ltr"><span class="br">&lt;/&gt;</span> @Mohamed-Eldawly</h3>
+      <p class="credit" dir="ltr"><span class="kw">const</span> designedAndDevelopedBy = <span class="str">"Mohamed-Eldawly"</span>;</p>
       <p>تطبيقات إسلامية مجانية وبدون إعلانات، للكبار وللأطفال. عندك اقتراح أو مشكلة في التطبيق؟ كلّمنا مباشرة.</p>
     </div>
     <div class="contact">
@@ -329,7 +335,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 <footer>
   <div class="wrap">
-    <div>الرفيق ورحلة سراج، تطبيقات مجانية بدون إعلانات.<span data-visits hidden></span></div>
+    <div>الرفيق ورحلة سراج، تطبيقات مجانية بدون إعلانات.<span data-visits hidden></span>
+      <div class="copy">© 2026 @Mohamed-Eldawly. Design, code &amp; content. All rights reserved.</div></div>
     <div class="links">
       <a href="https://starrnightt2030-oss.github.io/alrafiq/privacy.html">خصوصية الرفيق</a>
       <a href="https://starrnightt2030-oss.github.io/rihlat-siraj/privacy.html">خصوصية رحلة سراج</a>
