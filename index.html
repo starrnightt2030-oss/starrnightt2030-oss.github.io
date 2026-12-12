@@ -188,7 +188,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
       تحميل للأندرويد
     </a>
-    <div class="meta"><span>الإصدار <b data-v="rafiq">1.40.0</b></span><span data-size="rafiq">١٤٩ ميجا</span><span>أندرويد ٦ أو أحدث</span></div>
+    <div class="meta"><span>الإصدار <b data-v="rafiq">1.40.0</b></span><span data-size="rafiq">١٤٩ ميجا</span><span>أندرويد ٦ أو أحدث</span><span data-dl="rafiq" hidden></span></div>
     <p class="alt">أو <a href="https://starrnightt2030-oss.github.io/alrafiq/">افتحه من المتصفح</a> بدون تحميل</p>
   </div>
 
@@ -201,7 +201,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
       تحميل للأندرويد
     </a>
-    <div class="meta"><span>الإصدار <b data-v="siraj">0.26.0</b></span><span data-size="siraj">١٧٣ ميجا</span><span>أندرويد ٦ أو أحدث</span></div>
+    <div class="meta"><span>الإصدار <b data-v="siraj">0.26.0</b></span><span data-size="siraj">١٧٣ ميجا</span><span>أندرويد ٦ أو أحدث</span><span data-dl="siraj" hidden></span></div>
     <p class="alt">وفيه نسخة <a href="#siraj-more">لويندوز والشاشات التفاعلية</a></p>
   </div>
 </div>
@@ -293,7 +293,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 <footer>
   <div class="wrap">
-    <div>الرفيق ورحلة سراج، تطبيقات مجانية بدون إعلانات.</div>
+    <div>الرفيق ورحلة سراج، تطبيقات مجانية بدون إعلانات.<span data-visits hidden></span></div>
     <div class="links">
       <a href="https://starrnightt2030-oss.github.io/alrafiq/privacy.html">خصوصية الرفيق</a>
       <a href="https://starrnightt2030-oss.github.io/rihlat-siraj/privacy.html">خصوصية رحلة سراج</a>
@@ -318,12 +318,31 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
         box.hidden=false;
       }
     }).catch(function(){});
+    // عدد التحميلات: مجموع تحميلات ملف التطبيق في كل الإصدارات (بيشمل التحديثات من جوه التطبيق)
+    fetch('https://api.github.com/repos/starrnightt2030-oss/'+a.repo+'/releases?per_page=100').then(function(r){return r.ok?r.json():null}).then(function(list){
+      if(!list) return;
+      var n=0;list.forEach(function(rel){(rel.assets||[]).forEach(function(x){if(x.name===a.asset||/\.exe$/i.test(x.name))n+=x.download_count||0})});
+      var el=document.querySelector('[data-dl="'+k+'"]');
+      if(el&&n>0){el.textContent='اتحمّل '+ar(n)+' مرة';el.hidden=false}
+    }).catch(function(){});
     fetch('https://api.github.com/repos/starrnightt2030-oss/'+a.repo+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(rel){
       if(!rel) return;
       var as=(rel.assets||[]).filter(function(x){return x.name===a.asset})[0];
       if(as) set('[data-size="'+k+'"]',ar(Math.round(as.size/1048576))+' ميجا');
     }).catch(function(){});
   });
+  // عدّاد الزيارات والتحليلات (GoatCounter): بيشتغل لما يتحط كود الحساب هنا
+  var GC='';
+  if(GC){
+    var sc=document.createElement('script');sc.async=true;sc.src='//gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.body.appendChild(sc);
+    document.querySelectorAll('a[href*="releases"]').forEach(function(l){
+      var app=/rihlat-siraj/.test(l.href)?(/\.exe/.test(l.href)?'siraj-windows':'siraj-android'):'rafiq-android';
+      l.setAttribute('data-goatcounter-click','download-'+app);l.setAttribute('data-goatcounter-title','تحميل '+app);
+    });
+    fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(c){
+      var el=document.querySelector('[data-visits]');if(c&&c.count&&el){el.textContent=' زار الموقع '+c.count+' شخص.';el.hidden=false}
+    }).catch(function(){});
+  }
 })();
 </script>
 </body>
